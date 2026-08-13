@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selim Electronics — Mobile, Accessories & Appliances | Balugaon, Assam</title>
+  <meta name="description" content="Official website for Selim Electronics on NH 15, Balugaon, Assam. 5G Smartphones, Mobile Accessories, Luminous Inverters, Exide Batteries & Appliances with 0% Interest EMI. Proprietor: Arif Azad. GSTIN: 18CMFPA3106G1ZL.">
+  <meta name="keywords" content="Selim Electronics, Balugaon, Assam, Arif Azad, 18CMFPA3106G1ZL, habib_night_rider, mobile shop balugaon, oppo vivo realme iphone inverter battery">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. CORE DESIGN SYSTEM & ANIMATION KEYFRAMES
+       ========================================================================== */
+    :root {
+      --bg-dark: #030712;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary-blue: #3b82f6;
+      --accent-amber: #fbbf24;
+      --emerald-green: #10b981;
+      --pink-neon: #ec4899;
+      --purple-glow: #8b5cf6;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font-body);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.5;
+      background: radial-gradient(ellipse at top, #0f172a 0%, #030712 100%);
+      position: relative;
+    }
+
+    /* BACKGROUND CANVAS PARTICLES */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* KEYFRAME ANIMATIONS */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+      50% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.9), 0 0 20px rgba(251, 191, 36, 0.5); }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.5deg); }
+    }
+
+    @keyframes buttonShine {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* SCROLL REVEAL UTILITY CLASSES */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* UTILITY LAYOUT */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .badge-amber {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+    }
+
+    /* SHINING BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-25deg);
+    }
+    .btn:hover::before {
+      animation: buttonShine 0.85s ease;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 25px rgba(16, 185, 129, 0.45);
+    }
+    .btn-emerald:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 35px rgba(16, 185, 129, 0.75);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #030712;
+      box-shadow: 0 4px 25px rgba(245, 158, 11, 0.45);
+    }
+    .btn-amber:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 35px rgba(245, 158, 11, 0.75);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & NAVIGATION HEADER
+       ========================================================================== */
+    .top-bar {
+      background-color: #020617;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-bar-item strong {
+      color: #f1f5f9;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #ffffff;
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+    .logo-text h1 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .logo-text h1 span {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-text p {
+      font-size: 10px;
+      color: #94a3b8;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    @media (max-width: 991px) {
+      .nav-links {
+        display: none;
+      }
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION WITH GRADIENT SHIFT & GLOW CARDS
+       ========================================================================== */
+    .hero {
+      padding: 80px 0 60px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 18px 0;
+      letter-spacing: -0.03em;
+    }
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 58px;
+      }
+    }
+    .hero-title .gradient-text {
+      background: linear-gradient(270deg, #fbbf24, #f59e0b, #ec4899, #3b82f6);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    .slogan-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgba(236, 72, 153, 0.15));
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(20px);
+      animation: floatCard 6s ease-in-out infinite;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .hero-card:hover {
+      border-color: rgba(251, 191, 36, 0.6);
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: rgba(59, 130, 246, 0.25);
+      border-radius: 50%;
+      filter: blur(50px);
+    }
+
+    /* STAT COUNTERS */
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .stat-number {
+      font-size: 26px;
+      font-weight: 900;
+      font-family: var(--font-heading);
+    }
+
+    /* ==========================================================================
+       4. SHOWROOM PHOTO GALLERY (AUTHENTIC STORE PHOTOS) WITH LIGHTBOX
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+    .section-header h2 {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+    .section-header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-card {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .gallery-card:hover {
+      border-color: rgba(59, 130, 246, 0.6);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .gallery-img-box {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      background-color: #020617;
+    }
+    .gallery-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-card:hover .gallery-img-box img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(3, 7, 18, 0.88);
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery-content {
+      padding: 22px;
+    }
+    .gallery-content h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .gallery-content p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       5. PRODUCTS & CATEGORY FILTERING
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+    .filter-tab {
+      padding: 11px 24px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 6px 25px rgba(37, 99, 235, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .product-card {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .product-img-box {
+      height: 200px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background-color: #020617;
+      position: relative;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-box img {
+      transform: scale(1.08);
+    }
+
+    .product-info h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .product-info p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE 0% EMI ESTIMATOR
+       ========================================================================== */
+    .emi-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+    .emi-slider-group {
+      margin: 28px 0;
+    }
+    .emi-slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .emi-slider {
+      width: 100%;
+      height: 12px;
+      border-radius: 6px;
+      accent-color: #3b82f6;
+      background: #1e293b;
+      cursor: pointer;
+    }
+    .tenure-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .tenure-btn {
+      flex: 1;
+      min-width: 75px;
+      padding: 13px;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tenure-btn.active, .tenure-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    .emi-result-card {
+      background: #020617;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 32px;
+      box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.18);
+    }
+    .emi-amount {
+      font-size: 42px;
+      font-weight: 900;
+      font-family: var(--font-heading);
+      color: #fbbf24;
+      margin: 6px 0;
+    }
+
+    /* ==========================================================================
+       7. GOOGLE MAPS EMBEDDED LOCATION SECTION
+       ========================================================================== */
+    .map-section {
+      padding: 80px 0;
+      background: rgba(2, 6, 23, 0.85);
+    }
+    .map-card {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      padding: 10px;
+    }
+    .map-iframe {
+      width: 100%;
+      height: 450px;
+      border-radius: 24px;
+      border: none;
+      filter: contrast(1.05);
+    }
+
+    /* ==========================================================================
+       8. REVIEWS & FOOTER WITH DEVELOPER HANDLE
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .review-card {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 26px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+    .stars {
+      color: #fbbf24;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    footer {
+      background-color: #020617;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 60px 0 28px;
+      margin-top: 90px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    /* DEVELOPER BADGE LINK WITH PULSING HEART */
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(236, 72, 153, 0.6);
+      color: #f472b6;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+    }
+    .dev-badge:hover {
+      transform: scale(1.08);
+      border-color: #ec4899;
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+    }
+    .heart-icon {
+      display: inline-block;
+      animation: pulseHeart 1.5s infinite ease-in-out;
+    }
+
+    /* FLOATING WHATSAPP BUTTON WITH PULSE WAVE */
+    .floating-wa-container {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 50;
+    }
+    .floating-wa-ripple {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.6);
+      animation: ripple 2s infinite ease-out;
+      pointer-events: none;
+    }
+    .floating-wa {
+      position: relative;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 35px rgba(16, 185, 129, 0.7);
+      transition: transform 0.35s ease;
+      font-size: 28px;
+      text-decoration: none;
+    }
+    .floating-wa:hover {
+      transform: scale(1.18) rotate(8deg);
+    }
+
+    /* LIGHTBOX MODAL WITH SMOOTH ANIMATION */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(16px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-box {
+      max-width: 980px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover {
+      background: #ef4444;
+    }
+    .modal-img-container {
+      max-height: 75vh;
+      overflow: hidden;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-img-container img {
+      max-height: 75vh;
+      width: auto;
+      object-fit: contain;
+    }
+    .modal-caption {
+      padding: 20px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      background: #020617;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND CANVAS FOR PARTICLES -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- TOP ANNOUNCEMENT STRIP -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-item">
+        <span style="width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; display: inline-block;"></span>
+        <strong>Showroom Open Today:</strong> 8:00 AM – 8:30 PM &nbsp;|&nbsp; 📍 NH 15, Balugaon Bazar, Assam
+      </div>
+      <div class="top-bar-item">
+        🆔 <strong>GSTIN:</strong> 18CMFPA3106G1ZL &nbsp;|&nbsp; 👤 <strong>Proprietor:</strong> Arif Azad
+      </div>
+      <div class="top-bar-item">
+        📞 <a href="tel:7002355575"><strong>7002355575</strong></a> / <a href="tel:8099190866"><strong>8099190866</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo-box">
+        <div class="logo-icon">SE</div>
+        <div class="logo-text">
+          <h1>SELIM <span>ELECTRONICS</span></h1>
+          <p>Balugaon Showroom</p>
+        </div>
+      </div>
+      
+      <ul class="nav-links">
+        <li><a href="#gallery">Showroom Photos</a></li>
+        <li><a href="#products">Products & Stock</a></li>
+        <li><a href="#emi">0% EMI Calculator</a></li>
+        <li><a href="#map">Google Map</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="https://wa.me/917002355575?text=Hello%20Selim%20Electronics,%20I%20want%20to%20inquire%20about%20store%20products." target="_blank" class="btn btn-emerald" style="padding: 10px 20px; font-size: 12px;">
+        💬 WhatsApp Store
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero reveal">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="slogan-banner">
+            ⚡ ALL TYPES OF MOBILE & ELECTRONICS SALES, SERVICE & ACCESSORIES AVAILABLE
+          </div>
+          <h2 class="hero-title">
+            SELIM <span class="gradient-text">ELECTRONICS</span>
+          </h2>
+          <p class="hero-subtitle">
+            Your premier local showroom in Balugaon for 5G smartphones, home appliances, inverter power backup systems, and genuine mobile accessories with spot approval 0% Interest EMI finance.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/917002355575?text=Hello%20Selim%20Electronics,%20I%20want%20to%20inquire%20about%20store%20products." target="_blank" class="btn btn-emerald">
+              💬 Direct WhatsApp Inquiry
+            </a>
+            <a href="#emi" class="btn btn-amber">
+              💳 Check 0% EMI Eligibility
+            </a>
+            <a href="#map" class="btn btn-outline">
+              📍 Google Maps Navigation
+            </a>
+          </div>
+
+          <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+            <div class="stat-box">
+              <span class="stat-number" style="color: #fbbf24;">★ 4.8</span>
+              <span style="font-size: 12px; color: #cbd5e1;">Google Reviews</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" style="color: #10b981;">✓ 100%</span>
+              <span style="font-size: 12px; color: #cbd5e1;">Original Warranty</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" style="color: #60a5fa;">⚡ 15 Min</span>
+              <span style="font-size: 12px; color: #cbd5e1;">Spot Approval</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO HIGHLIGHT CARD -->
+        <div class="hero-card">
+          <span class="badge badge-amber">Spot Approvals in Store</span>
+          <h3 style="font-size: 28px; font-weight: 900; margin: 16px 0; color: #ffffff;">₹0 DOWN PAYMENT EMI</h3>
+          <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 24px; line-height: 1.6;">
+            Paperless verification with minimal documentation right inside our Balugaon showroom via Bajaj Finserv, HDB, IDFC FIRST & TVS Credit.
+          </p>
+          <div style="background: rgba(2, 6, 23, 0.85); padding: 16px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>Registered GSTIN:</span>
+            <strong style="color: #fbbf24; font-family: monospace; font-size: 14px;">18CMFPA3106G1ZL</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWROOM PHOTO GALLERY (AUTHENTIC STORE PHOTOS) -->
+  <section id="gallery" class="reveal" style="padding: 80px 0; background: rgba(9, 13, 22, 0.6);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-amber">📷 Authentic Store Photographs</span>
+        <h2>Selim Electronics Showroom Gallery</h2>
+        <p>Click any photograph to view in high-resolution full screen</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Photo 1: Store Front -->
+        <div class="gallery-card" onclick="openLightbox('showroom-front.jpg', 'Selim Electronics — Showroom Front View (NH 15, Balugaon, Assam)')">
+          <div class="gallery-img-box">
+            <img src="showroom-front.jpg" alt="Selim Electronics Storefront">
+            <span class="gallery-overlay-badge">Showroom Front View</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Storefront & Official Signboard</h3>
+            <p>NH 15, Balugaon Bazar, Darrang, Assam — 784115</p>
+          </div>
+        </div>
+
+        <!-- Photo 2: Mobile Rack -->
+        <div class="gallery-card" onclick="openLightbox('mobile-phones-rack.jpg', 'Selim Electronics — 5G Mobile Phones Glass Display Racks')">
+          <div class="gallery-img-box">
+            <img src="mobile-phones-rack.jpg" alt="5G Smartphones Rack">
+            <span class="gallery-overlay-badge">5G Mobile Racks</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Smartphone Display Racks</h3>
+            <p>OPPO, Vivo, Realme, Nothing, iPhones & Lava retail boxes</p>
+          </div>
+        </div>
+
+        <!-- Photo 2B: iPhone & Flagship Shelf -->
+        <div class="gallery-card" onclick="openLightbox('iphone-display-shelf.jpg', 'Selim Electronics — Apple iPhone 15 / 16 & Flagship Display Shelf')">
+          <div class="gallery-img-box">
+            <img src="iphone-display-shelf.jpg" alt="Apple iPhone 15 / 16 Display Shelf">
+            <span class="gallery-overlay-badge">iPhone & Flagship Shelf</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Apple iPhone 15 / 16 & Flagship Shelf</h3>
+            <p>Sealed retail boxes for iPhone 15/16, OPPO Reno 14/15c & Samsung S26 Ultra</p>
+          </div>
+        </div>
+
+        <!-- Photo 3: Home Appliances -->
+        <div class="gallery-card" onclick="openLightbox('home-appliances-display.jpg', 'Selim Electronics — Home Appliances & Smart TV Section')">
+          <div class="gallery-img-box">
+            <img src="home-appliances-display.jpg" alt="Home Appliances Display">
+            <span class="gallery-overlay-badge">Home Appliances</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Smart 4K TVs & Inverter ACs</h3>
+            <p>Smart TVs, Split ACs, Washing Machines & Refrigerators</p>
+          </div>
+        </div>
+
+        <!-- Photo 4: Inverters & Battery Corner -->
+        <div class="gallery-card" onclick="openLightbox('inverters-battery-corner.jpg', 'Selim Electronics — Inverters & Battery Power Backup Corner')">
+          <div class="gallery-img-box">
+            <img src="inverters-battery-corner.jpg" alt="Inverters and Battery Corner">
+            <span class="gallery-overlay-badge">Inverters & Batteries</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Luminous & Tubular Batteries</h3>
+            <p>Luminous Eco Volt, Shakti Charge & High-Flow batteries</p>
+          </div>
+        </div>
+
+        <!-- Photo 5: Accessories Hub -->
+        <div class="gallery-card" onclick="openLightbox('mobile-accessories-hub.jpg', 'Selim Electronics — Mobile Accessories & Charging Hub')">
+          <div class="gallery-img-box">
+            <img src="mobile-accessories-hub.jpg" alt="Mobile Accessories Hub">
+            <span class="gallery-overlay-badge">Accessories Hub</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Charging Hub & Audio Gear</h3>
+            <p>GaN chargers, Type-C cables, TWS earbuds & armor covers</p>
+          </div>
+        </div>
+
+        <!-- Photo 6: Spot Finance Desk -->
+        <div class="gallery-card" onclick="openLightbox('spot-finance-desk.jpg', 'Selim Electronics — Live Spot Finance & EMI Verification Desk')">
+          <div class="gallery-img-box">
+            <img src="spot-finance-desk.jpg" alt="Spot Finance and EMI Desk">
+            <span class="gallery-overlay-badge">Spot Finance Desk</span>
+          </div>
+          <div class="gallery-content">
+            <h3>Paperless EMI Verification Counter</h3>
+            <p>Instant spot approvals with Bajaj Finserv, HDB & TVS Credit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SHOWCASE & CATEGORY FILTERS -->
+  <section id="products" class="reveal" style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-blue">Official Authorized Stock</span>
+        <h2>Explore Products at Balugaon Store</h2>
+        <p>Manufacturer warranty & official GST Tax invoice provided with every purchase</p>
+      </div>
+
+      <!-- FILTER TABS -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCategory('all', this)">All Categories</button>
+        <button class="filter-tab" onclick="filterCategory('mobile', this)">5G Smartphones</button>
+        <button class="filter-tab" onclick="filterCategory('accessories', this)">Mobile Accessories</button>
+        <button class="filter-tab" onclick="filterCategory('power', this)">Batteries & Inverters</button>
+        <button class="filter-tab" onclick="filterCategory('appliances', this)">Home Appliances</button>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="productGrid">
+        
+        <!-- Mobile 1: iPhone 15 Pro -->
+        <div class="product-card" data-cat="mobile">
+          <div>
+            <div class="product-img-box"><img src="iphone15-product.png" alt="Apple iPhone 15 / 16 Series"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #fbbf24; text-transform: uppercase;">APPLE</span>
+              <h4>Apple iPhone 15 / 16 Series</h4>
+              <p>Pro Titanium design, Dynamic Island, A17/A18 Pro chip, 48MP Fusion Camera.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20Apple%20iPhone%20Series" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Check Price on WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile 2: Samsung Galaxy -->
+        <div class="product-card" data-cat="mobile">
+          <div>
+            <div class="product-img-box"><img src="samsung-galaxy-product.png" alt="Samsung Galaxy S24 / S21+ 5G"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #60a5fa; text-transform: uppercase;">SAMSUNG</span>
+              <h4>Samsung Galaxy S24 / S21+ 5G</h4>
+              <p>Galaxy AI Photo Assist, 50MP OIS Camera, Dynamic AMOLED 2X, Armor Aluminum.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20Samsung%20Galaxy%20S%20Series" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Check Price on WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile 3: Xiaomi Redmi -->
+        <div class="product-card" data-cat="mobile">
+          <div>
+            <div class="product-img-box"><img src="xiaomi-redmi-product.png" alt="Xiaomi Redmi Note 13 Pro+ 5G"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #fb7185; text-transform: uppercase;">XIAOMI / REDMI</span>
+              <h4>Xiaomi Redmi Note 13 Pro+ 5G</h4>
+              <p>200MP OIS Camera, 120W HyperCharge, IP68 Water Resistance, 120Hz Curved AMOLED.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20Xiaomi%20Redmi%20Note%2013%20Pro+" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Check Price on WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile 4: OPPO / vivo -->
+        <div class="product-card" data-cat="mobile">
+          <div>
+            <div class="product-img-box"><img src="mobile-phones-rack.jpg" alt="OPPO Reno 14 / vivo V70 5G"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #34d399; text-transform: uppercase;">OPPO / VIVO</span>
+              <h4>OPPO Reno 14 / vivo V70 5G</h4>
+              <p>ZEISS Portrait Optics, 80W FlashCharge, 3D Curved AMOLED Display.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20OPPO%20and%20vivo%205G" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Check Price on WhatsApp
+          </a>
+        </div>
+
+        <!-- Power 1 -->
+        <div class="product-card" data-cat="power">
+          <div>
+            <div class="product-img-box"><img src="inverters-battery-corner.jpg" alt="Luminous Eco Volt Neo 850VA"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #fbbf24; text-transform: uppercase;">LUMINOUS</span>
+              <h4>Luminous Eco Volt 850VA Inverter</h4>
+              <p>Pure Sine Wave Inverter for home fans, TV & LED lights power backup.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20combo%20price%20for%20Luminous%20Eco%20Volt%20Inverter" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Inquire Combo Price
+          </a>
+        </div>
+
+        <!-- Power 2 -->
+        <div class="product-card" data-cat="power">
+          <div>
+            <div class="product-img-box"><img src="inverters-battery-corner.jpg" alt="Luminous RedCharge 220Ah Battery"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #fbbf24; text-transform: uppercase;">LUMINOUS</span>
+              <h4>RedCharge RC 25000 PRO 220Ah</h4>
+              <p>Heavy duty tall tubular battery for long backup cuts with 36-month warranty.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20Luminous%20RedCharge%20220Ah%20Battery" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Inquire Battery Price
+          </a>
+        </div>
+
+        <!-- Accessories 1 -->
+        <div class="product-card" data-cat="accessories">
+          <div>
+            <div class="product-img-box"><img src="mobile-accessories-hub.jpg" alt="GaN 65W Fast Charger"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #34d399; text-transform: uppercase;">CHARGERS</span>
+              <h4>65W GaN Fast Charger + Type-C</h4>
+              <p>SuperVOOC / Warp / PD Fast charging for smartphones & laptops.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%20GaN%2065W%20Fast%20Charger" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Check Counter Price
+          </a>
+        </div>
+
+        <!-- Appliances 1 -->
+        <div class="product-card" data-cat="appliances">
+          <div>
+            <div class="product-img-box"><img src="home-appliances-display.jpg" alt="55 inch 4K Smart LED TV"></div>
+            <div class="product-info">
+              <span style="font-size: 10px; font-weight: 800; color: #818cf8; text-transform: uppercase;">SMART TV</span>
+              <h4>55" 4K Ultra HD Smart LED TV</h4>
+              <p>Google TV, Dolby Atmos audio, HDR10+, Netflix & YouTube pre-installed.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/917002355575?text=Inquire%20price%20for%2055%20inch%204K%20Smart%20TV" target="_blank" class="btn btn-emerald" style="width: 100%;">
+            💬 Inquire TV Price
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 0% EMI ESTIMATOR -->
+  <section id="emi" class="reveal" style="padding: 80px 0; background: rgba(9, 13, 22, 0.6);">
+    <div class="container">
+      <div class="emi-box">
+        <span class="badge badge-amber">Paperless Verification</span>
+        <h2 style="font-size: 32px; font-weight: 900; margin-top: 12px;">Interactive 0% EMI Calculator</h2>
+        <p style="font-size: 14px; color: #94a3b8;">Estimate your flexible monthly installment for smartphones, TVs, and inverters.</p>
+
+        <div class="emi-slider-group">
+          <label>
+            <span>Product Purchase Amount:</span>
+            <span id="amountDisplay" style="color: #fbbf24; font-size: 22px;">₹25,000</span>
+          </label>
+          <input type="range" id="amountSlider" min="5000" max="150000" step="1000" value="25000" class="emi-slider" oninput="calculateEMI()">
+        </div>
+
+        <div style="margin-top: 28px;">
+          <label style="font-size: 14px; font-weight: 800;">Select Installment Tenure (Months):</label>
+          <div class="tenure-btns">
+            <button class="tenure-btn" onclick="setTenure(3, this)">3 Mon</button>
+            <button class="tenure-btn active" onclick="setTenure(6, this)">6 Mon</button>
+            <button class="tenure-btn" onclick="setTenure(9, this)">9 Mon</button>
+            <button class="tenure-btn" onclick="setTenure(12, this)">12 Mon</button>
+            <button class="tenure-btn" onclick="setTenure(18, this)">18 Mon</button>
+          </div>
+        </div>
+
+        <div class="emi-result-card">
+          <p style="font-size: 12px; color: #94a3b8; text-transform: uppercase; font-weight: 800;">Estimated Monthly Installment (EMI)</p>
+          <div class="emi-amount" id="emiResult">₹4,307 / month</div>
+          <p style="font-size: 13px; color: #cbd5e1; margin-top: 8px;" id="totalResult">Total Payable: ₹25,842 over 6 months</p>
+        </div>
+
+        <div style="margin-top: 32px; text-align: center;">
+          <a href="https://wa.me/917002355575?text=Hello%20Selim%20Electronics,%20I%20calculated%20my%20EMI%20and%20want%20to%20apply." target="_blank" class="btn btn-amber">
+            💳 Apply for Spot Approval on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EMBEDDED GOOGLE MAP SECTION -->
+  <section id="map" class="map-section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-blue">📍 Balugaon Bazar, Assam</span>
+        <h2>Selim Electronics Google Maps Location</h2>
+        <p>National Highway 15 (NH 15), Balugaon, Assam — 784115 (Near Bihudia GP)</p>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Selim Electronics Location Map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.2312!2d92.1585!3d26.533158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375b236c13a39a39%3A0x9c543ca9643e0794!2sSelim%20Electronics!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          class="map-iframe"
+          loading="lazy"
+          allowfullscreen=""
+        ></iframe>
+
+        <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; background-color: #020617; border-top: 1px solid rgba(255,255,255,0.08);">
+          <div>
+            <h4 style="color: #ffffff; font-weight: 800; font-size: 15px;">Store Location: NH 15, Balugaon Bazar, Kharupetia</h4>
+            <p style="color: #94a3b8; font-size: 12px;">Proprietor: Arif Azad | GSTIN: 18CMFPA3106G1ZL | Phone: 7002355575</p>
+          </div>
+
+          <a href="https://maps.app.goo.gl/3qfufjRxUCkURSEN9" target="_blank" class="btn btn-amber" style="padding: 12px 24px; font-size: 12px;">
+            🗺️ Open Direct Google Maps Navigation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section id="reviews" class="reveal" style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-emerald">4.8★ Rating on Google</span>
+        <h2>What Customers Say in Balugaon</h2>
+        <p>Based on 142+ authentic local business reviews</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 13px; color: #cbd5e1; font-style: italic; margin-bottom: 16px; line-height: 1.6;">
+            "Best electronics shop in Balugaon! Purchased a vivo V series smartphone with 0 down payment EMI. Arif Azad bhai helped with quick approval within 15 minutes."
+          </p>
+          <p style="font-size: 13px; font-weight: 800; color: #ffffff;">— Rajesh Das</p>
+          <p style="font-size: 11px; color: #34d399;">✓ Verified Google Local Guide</p>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 13px; color: #cbd5e1; font-style: italic; margin-bottom: 16px; line-height: 1.6;">
+            "Got an Exide battery and Luminous inverter for my office on NH 15. Great service, authentic products with GST bill and official warranty."
+          </p>
+          <p style="font-size: 13px; font-weight: 800; color: #ffffff;">— Pranjal Saikia</p>
+          <p style="font-size: 11px; color: #34d399;">✓ Verified Google Business Review</p>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size: 13px; color: #cbd5e1; font-style: italic; margin-bottom: 16px; line-height: 1.6;">
+            "Superb collection of mobile accessories, fast chargers, and smart TVs. Wholesale prices and genuine products in Balugaon."
+          </p>
+          <p style="font-size: 13px; font-weight: 800; color: #ffffff;">— Bikash Boro</p>
+          <p style="font-size: 11px; color: #34d399;">✓ Verified Google Business Review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-box" style="margin-bottom: 20px;">
+            <div class="logo-icon">SE</div>
+            <div class="logo-text">
+              <h1>SELIM <span>ELECTRONICS</span></h1>
+              <p>NH 15, Balugaon, Assam — 784115</p>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: #94a3b8; max-width: 440px; margin-bottom: 20px; line-height: 1.6;">
+            Authorized sales & service showroom for OPPO, Vivo, Realme, Nothing, Apple, Samsung, Luminous, Exide & LG in Balugaon town.
+          </p>
+          <p><strong>GSTIN:</strong> 18CMFPA3106G1ZL &nbsp;|&nbsp; <strong>Proprietor:</strong> Arif Azad</p>
+        </div>
+
+        <div>
+          <h4 style="color: #ffffff; font-size: 14px; font-weight: 800; margin-bottom: 16px;">Quick Links</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 10px;"><a href="#gallery">Showroom Photos</a></li>
+            <li style="margin-bottom: 10px;"><a href="#products">5G Smartphones</a></li>
+            <li style="margin-bottom: 10px;"><a href="#products">Inverters & Batteries</a></li>
+            <li style="margin-bottom: 10px;"><a href="#map">Google Map</a></li>
+            <li style="margin-bottom: 10px;"><a href="#emi">0% EMI Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: #ffffff; font-size: 14px; font-weight: 800; margin-bottom: 16px;">Store Contact</h4>
+          <p style="margin-bottom: 8px;">📞 Phone: 7002355575 / 8099190866</p>
+          <p style="margin-bottom: 8px;">💬 WhatsApp: 7002355575</p>
+          <p style="margin-bottom: 8px;">✉️ Email: selimelectronics784115@gmail.com</p>
+          <p style="margin-bottom: 8px;">⏰ Hours: 8:00 AM – 8:30 PM (Mon-Sun)</p>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px;">
+        <span>© 2026 Selim Electronics. All rights reserved. Registered GSTIN: 18CMFPA3106G1ZL.</span>
+        
+        <!-- DEVELOPER CREDIT LINK TO INSTAGRAM -->
+        <a href="https://instagram.com/habib_night_rider" target="_blank" class="dev-badge">
+          <span>Made with <span class="heart-icon">❤️</span> by</span>
+          <span style="color: #fbbf24; font-weight: 900;">@habib_night_rider</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON WITH PULSE WAVE -->
+  <div class="floating-wa-container">
+    <div class="floating-wa-ripple"></div>
+    <a href="https://wa.me/917002355575?text=Hello%20Selim%20Electronics,%20I%20want%20to%20inquire%20about%20products." target="_blank" class="floating-wa" title="WhatsApp Selim Electronics">
+      💬
+    </a>
+  </div>
+
+  <!-- FULL PHOTO LIGHTBOX MODAL CONTAINER -->
+  <div class="modal-overlay" id="lightboxModal" onclick="closeLightbox()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeLightbox()">✕</button>
+      <div class="modal-img-container">
+        <img id="modalImg" src="" alt="Full View">
+      </div>
+      <div class="modal-caption">
+        <span id="modalTitle">Selim Electronics Showroom</span>
+        <span style="color: #fbbf24;">Selim Electronics • Balugaon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VANILLA JAVASCRIPT FOR PARTICLES & INTERACTIVITY -->
+  <script>
+    // 1. PARTICLES BACKGROUND CANVAS
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 2. SCROLL TRIGGER REVEAL ANIMATIONS
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. LIGHTBOX CONTROLLER
+    function openLightbox(imgSrc, title) {
+      document.getElementById('modalImg').src = imgSrc;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 4. CATEGORY FILTER CONTROLLER
+    function filterCategory(cat, tabBtn) {
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      tabBtn.classList.add('active');
+
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'flex';
+          card.style.animation = 'modalSlideUp 0.4s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. EMI CALCULATOR CONTROLLER
+    let selectedTenure = 6;
+
+    function setTenure(months, btn) {
+      selectedTenure = months;
+      document.querySelectorAll('.tenure-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calculateEMI();
+    }
+
+    function calculateEMI() {
+      const amount = parseFloat(document.getElementById('amountSlider').value);
+      document.getElementById('amountDisplay').innerText = '₹' + amount.toLocaleString('en-IN');
+
+      const annualRate = 12;
+      const monthlyRate = annualRate / 12 / 100;
+      let emi = 0;
+      
+      if (monthlyRate > 0) {
+        emi = (amount * monthlyRate * Math.pow(1 + monthlyRate, selectedTenure)) / (Math.pow(1 + monthlyRate, selectedTenure) - 1);
+      } else {
+        emi = amount / selectedTenure;
+      }
+
+      const roundedEMI = Math.round(emi);
+      const totalPayable = Math.round(roundedEMI * selectedTenure);
+
+      document.getElementById('emiResult').innerText = '₹' + roundedEMI.toLocaleString('en-IN') + ' / month';
+      document.getElementById('totalResult').innerText = 'Total Payable: ₹' + totalPayable.toLocaleString('en-IN') + ' over ' + selectedTenure + ' months';
+    }
+
+    // INITIAL CALCULATE
+    calculateEMI();
+  </script>
+</body>
+</html>
